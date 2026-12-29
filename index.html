@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JsonLens — JSON viewer and formatter for Linux</title>
-  <meta name="description" content="A JSON viewer and formatter for Linux built with Rust, GTK4, and Libadwaita. Explore nested data, jump to syntax errors, and filter with JSONPath.">
+  <title>JsonLens — Native JSON viewer and formatter for Linux</title>
+  <meta name="description" content="A native JSON viewer and formatter for Linux built with Rust, GTK4, Libadwaita, and GtkSourceView 5. Explore nested trees, search values, run JSONPath queries, and fix syntax errors.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1b1b1f" media="(prefers-color-scheme: dark)">
@@ -17,16 +17,16 @@
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JsonLens">
-  <meta property="og:title" content="JsonLens — JSON viewer and formatter for Linux">
-  <meta property="og:description" content="A JSON viewer and formatter for Linux built with Rust, GTK4, and Libadwaita. Explore nested data, jump to syntax errors, and filter with JSONPath.">
+  <meta property="og:title" content="JsonLens — Native JSON viewer and formatter for Linux">
+  <meta property="og:description" content="Navigate deeply nested JSON, search values, run JSONPath queries, and fix syntax errors in one focused Linux desktop workspace.">
   <meta property="og:url" content="https://jsonlens.yashgaurkar.me/">
   <meta property="og:image" content="https://jsonlens.yashgaurkar.me/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="JsonLens Tree View displaying orders.json with orders[1].customer.city highlighted as Bengaluru">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="JsonLens — JSON viewer and formatter for Linux">
-  <meta name="twitter:description" content="A JSON viewer and formatter for Linux built with Rust, GTK4, and Libadwaita.">
+  <meta name="twitter:title" content="JsonLens — Native JSON viewer and formatter for Linux">
+  <meta name="twitter:description" content="A native JSON viewer and formatter for Linux built with Rust, GTK4, Libadwaita, and GtkSourceView 5.">
   <meta name="twitter:image" content="https://jsonlens.yashgaurkar.me/assets/img/og-image.png">
 
   <!-- Icons & Manifest -->
@@ -47,7 +47,7 @@
     "operatingSystem": "Linux",
     "softwareVersion": "1.3.0",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "description": "A JSON viewer and formatter for Linux built with Rust, GTK4, Libadwaita, and GtkSourceView 5.",
+    "description": "A native JSON viewer and formatter for Linux built with Rust, GTK4, Libadwaita, and GtkSourceView 5.",
     "url": "https://jsonlens.yashgaurkar.me/",
     "codeRepository": "https://github.com/yashG0/jsonlens",
     "author": {
@@ -57,12 +57,12 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" id="top">
+      <a class="brand" href="#top">
         <img src="/assets/icons/icon.svg" width="28" height="28" alt="">
         <span>JsonLens</span>
       </a>
@@ -72,7 +72,7 @@
         <a href="#examples">JSONPath</a>
         <a href="#cli">CLI</a>
         <a href="#install">Install</a>
-        <a href="https://github.com/yashG0/jsonlens">
+        <a href="https://github.com/yashG0/jsonlens" rel="noopener">
           <span>GitHub</span>
           <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5"/></svg>
         </a>
@@ -102,7 +102,7 @@
             <a href="#examples">JSONPath</a>
             <a href="#cli">CLI</a>
             <a href="#install">Install</a>
-            <a href="https://github.com/yashG0/jsonlens">
+            <a href="https://github.com/yashG0/jsonlens" rel="noopener">
               <span>GitHub</span>
               <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5"/></svg>
             </a>
@@ -113,12 +113,13 @@
   </header>
 
   <main id="main">
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Find your way through big JSON.</h1>
+          <h1 id="hero-title">Explore, understand and fix JSON — without getting lost.</h1>
           <p class="lead">
-            A JSON viewer and formatter for Linux. Explore nested data, jump to syntax errors and filter with JSONPath.
+            A native JSON viewer for Linux. Navigate deeply nested data, search values, run JSONPath queries and fix syntax errors in one focused workspace.
           </p>
           <p class="path-link-line">
             <code class="path-highlight">$.orders[1].customer.city</code>
@@ -126,13 +127,17 @@
             <code class="path-highlight">"Bengaluru"</code>
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#install">Build from source</a>
-            <a class="btn btn-secondary" href="https://github.com/yashG0/jsonlens">
-              <span>View source</span>
-              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5"/></svg>
+            <a class="btn btn-primary" href="#install">Get started</a>
+            <a class="btn btn-secondary" href="#demo">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Watch demo</span>
+            </a>
+            <a class="hero-link" href="https://github.com/yashG0/jsonlens" rel="noopener">
+              <span>View on GitHub</span>
+              <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14L19 5M19 14v5H5V5h5"/></svg>
             </a>
           </div>
-          <p class="hero-meta">v1.3.0 · GPL-3.0-or-later · Rust, GTK4 &amp; Libadwaita</p>
+          <p class="hero-meta">v1.3.0 &middot; GPL-3.0-or-later &middot; Rust, GTK4, Libadwaita &amp; GtkSourceView 5</p>
         </div>
 
         <figure class="hero-media">
@@ -153,17 +158,112 @@
       </div>
     </section>
 
+    <!-- Product Demo -->
+    <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
+      <div class="container demo-wrap">
+        <div class="section-head">
+          <h2 id="demo-heading">See JsonLens in action</h2>
+          <p class="section-intro">A 30–45 second walkthrough slot showing tree exploration, search, JSONPath queries, and error jumping using real app captures.</p>
+        </div>
+
+        <!-- Drop a real recording at /assets/video/jsonlens-demo.mp4 (and set data-video-mp4) to enable playback -->
+        <div class="demo-frame" id="demo-frame" data-poster-dark="/assets/img/hero-tree-dark.png" data-poster-light="/assets/img/hero-tree-light.png" data-video-mp4="" data-video-webm="">
+          <div class="demo-poster">
+            <picture class="shot-dark">
+              <source srcset="/assets/img/hero-tree-dark.avif" type="image/avif">
+              <img src="/assets/img/hero-tree-dark.png" width="1004" height="620" loading="lazy" alt="JsonLens product demo poster showing Tree View inspecting orders.json">
+            </picture>
+            <picture class="shot-light">
+              <source srcset="/assets/img/hero-tree-light.avif" type="image/avif">
+              <img src="/assets/img/hero-tree-light.png" width="1004" height="620" loading="lazy" alt="JsonLens product demo poster showing light theme Tree View inspecting orders.json">
+            </picture>
+          </div>
+          <div class="demo-overlay">
+            <button type="button" class="demo-play-btn" id="demo-play-btn" aria-controls="demo-fallback">
+              <svg class="ui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Play demo</span>
+            </button>
+            <p class="demo-overlay-note">Recording slot ready &middot; ~40 sec walkthrough</p>
+          </div>
+          <section class="demo-fallback" id="demo-fallback" aria-label="Demo recording status" hidden>
+            <p class="demo-fallback-title">Demo video recording has not been uploaded yet.</p>
+            <p class="demo-fallback-text">When a real screen recording is placed at <code>/assets/video/jsonlens-demo.mp4</code>, this player loads it with native accessible controls and no autoplay audio. In the meantime, inspect the genuine captures below:</p>
+            <div class="demo-fallback-actions">
+              <a class="btn btn-primary" href="#features">Explore screenshots</a>
+              <button type="button" class="btn btn-secondary" id="demo-close-btn">Back to poster</button>
+            </div>
+          </section>
+        </div>
+
+        <details class="demo-outline">
+          <summary>Planned recording sequence (8 steps)</summary>
+          <ol class="demo-steps">
+            <li>Open JsonLens and load a realistic JSON document.</li>
+            <li>Expand nested objects and arrays lazily in Tree View.</li>
+            <li>Follow the breadcrumb path and copy a JSONPath.</li>
+            <li>Search for a key or value with case-sensitive or regex matching.</li>
+            <li>Run a live JSONPath query in the bottom drawer.</li>
+            <li>Open an invalid JSON file in Raw View.</li>
+            <li>Inspect the line/column banner and use Jump to error.</li>
+            <li>Finish with the complete multi-tab workspace.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- Feature Sections -->
     <section class="section" id="features" aria-labelledby="features-heading">
       <div class="container">
-        <h2 id="features-heading" class="sr-only">Features</h2>
+        <div class="section-head">
+          <h2 id="features-heading">Focused tools for inspecting JSON</h2>
+          <p class="section-intro">Every capability below is verified in JsonLens <code>v1.3.0</code>.</p>
+        </div>
 
         <div class="workflows">
+          <!-- Feature A: Explore nested trees -->
           <article class="workflow">
             <div class="workflow-copy">
-              <h3>Explore nested trees</h3>
+              <h3>Navigate complex JSON with ease.</h3>
               <p>
-                Child rows load only when you expand them. Search keys, scalar values, or both with case-sensitive or regex matching (<code>Ctrl+F</code>, up to 10,000 matches), follow breadcrumbs, copy JSONPaths, and jump between Tree and Raw view (<code>Ctrl+G</code>).
+                Explore deeply nested objects and arrays without loading everything at once. Expand only what you need, follow breadcrumbs and move between matching results.
               </p>
+              <ul class="feature-list">
+                <li>Lazy loading of child rows only on expand.</li>
+                <li>Nested objects and arrays with key/item counts.</li>
+                <li>Interactive breadcrumb navigation and Copy JSONPath.</li>
+                <li>Switch between Tree and Raw view (<code>Ctrl+1</code> / <code>Ctrl+2</code>) or jump directly to the selected node (<code>Ctrl+G</code>).</li>
+              </ul>
+            </div>
+            <figure class="workflow-media">
+              <picture class="shot-dark">
+                <source media="(max-width: 639px)" srcset="/assets/img/hero-tree-dark-mobile.avif" width="560" height="440" type="image/avif">
+                <source media="(max-width: 639px)" srcset="/assets/img/hero-tree-dark-mobile.png" width="560" height="440" type="image/png">
+                <source srcset="/assets/img/hero-tree-dark.avif" type="image/avif">
+                <img src="/assets/img/hero-tree-dark.png" width="1004" height="620" loading="lazy" alt="Nested orders.json object expanded in Tree View with breadcrumb trail $ > orders > [1] > customer > city">
+              </picture>
+              <picture class="shot-light">
+                <source media="(max-width: 639px)" srcset="/assets/img/hero-tree-light-mobile.avif" width="560" height="440" type="image/avif">
+                <source media="(max-width: 639px)" srcset="/assets/img/hero-tree-light-mobile.png" width="560" height="440" type="image/png">
+                <source srcset="/assets/img/hero-tree-light.avif" type="image/avif">
+                <img src="/assets/img/hero-tree-light.png" width="1004" height="620" loading="lazy" alt="Nested orders.json object expanded in light theme Tree View with breadcrumb trail $ > orders > [1] > customer > city">
+              </picture>
+              <figcaption>Expand only the branches you care about and copy exact paths from any node.</figcaption>
+            </figure>
+          </article>
+
+          <!-- Feature B: Search -->
+          <article class="workflow workflow-flip">
+            <div class="workflow-copy">
+              <h3>Find exactly what you're looking for.</h3>
+              <p>
+                Search keys, scalar values or both. Use case-sensitive and regular-expression matching to locate information across large JSON documents.
+              </p>
+              <ul class="feature-list">
+                <li>Toggle <strong>Keys</strong>, <strong>Values</strong>, or both (<code>Ctrl+F</code>).</li>
+                <li>Case-sensitive (<code>Aa</code>) and regex (<code>.*</code>) matching.</li>
+                <li>Previous/next match navigation with match count (up to 10,000 matches).</li>
+                <li>Expands only matching ancestors and highlights the matched segment.</li>
+              </ul>
             </div>
             <figure class="workflow-media">
               <picture>
@@ -172,16 +272,23 @@
                 <source srcset="/assets/img/workflow-search.avif" type="image/avif">
                 <img src="/assets/img/workflow-search.png" width="1004" height="510" loading="lazy" alt="Tree View search matching Bengaluru with Keys and Values toggles, 1 of 1 match count, and highlighted city row">
               </picture>
-              <figcaption>Search expands only matching ancestors and highlights the matched key or value.</figcaption>
+              <figcaption>Search runs off the main thread and highlights the matching key or value directly inside the tree.</figcaption>
             </figure>
           </article>
 
-          <article class="workflow workflow-flip">
+          <!-- Feature C: Fix invalid JSON -->
+          <article class="workflow">
             <div class="workflow-copy">
-              <h3>Fix invalid JSON</h3>
+              <h3>Find and fix JSON syntax errors.</h3>
               <p>
-                Validation runs in the background while you edit in Raw View. Syntax errors show exact line and column coordinates with a <strong>Jump to error</strong> button. Leading UTF-8 BOMs are ignored automatically, and unsaved edits prompt Cancel, Discard, or Save on tab close, window close, quit, and reload.
+                Edit JSON directly in Raw View and receive validation feedback in the background. See the exact line and column of an error and jump straight to it.
               </p>
+              <ul class="feature-list">
+                <li>Syntax-highlighted Raw View editor powered by GtkSourceView 5.</li>
+                <li>Background validation with exact line and column coordinates.</li>
+                <li>One-click <strong>Jump to error</strong> button and leading UTF-8 BOM handling.</li>
+                <li>Cancel / Discard / Save prompt for unsaved edits on close, quit, and reload.</li>
+              </ul>
               <p class="limit-note">
                 <strong>Large-file limits:</strong> Files over <strong>1 MiB</strong> or containing any line over <strong>100,000 bytes</strong> skip the raw editor buffer, keep the original source bytes in memory, show a spinner while parsing, and open straight into Tree View. Raw editing, Format, and Minify are disabled; Copy and Save As keep the original bytes.
               </p>
@@ -193,16 +300,23 @@
                 <source srcset="/assets/img/workflow-error.avif" type="image/avif">
                 <img src="/assets/img/workflow-error.png" width="1004" height="290" loading="lazy" alt="Raw View showing a trailing comma error at line 5, column 62 with a Jump to error button">
               </picture>
-              <figcaption>Errors pinpoint the exact line and column in orders_invalid.json.</figcaption>
+              <figcaption>Errors pinpoint the exact line and column in <code>orders_invalid.json</code>.</figcaption>
             </figure>
           </article>
 
-          <article class="workflow">
+          <!-- Feature D: JSONPath -->
+          <article class="workflow workflow-flip">
             <div class="workflow-copy">
-              <h3>Filter with JSONPath</h3>
+              <h3>Extract exactly the data you need.</h3>
               <p>
-                Toggle the query drawer (<code>Ctrl+L</code>) for dot and bracket access, negative indices, slices, wildcards, recursive descent, and filter predicates. Copy results or open them in a new tab. An opt-in history popover remembers your last 20 successful queries in GSettings with a privacy note and Clear button.
+                Run JSONPath queries against your JSON documents and inspect matching results without manually navigating the entire tree.
               </p>
+              <ul class="feature-list">
+                <li>Toggle the query drawer (<code>Ctrl+L</code>) below the document.</li>
+                <li>Dot and bracket notation, negative indices, slices, wildcards, recursive descent, and filter predicates.</li>
+                <li>Copy filtered results or open them in a new tab.</li>
+                <li>Opt-in history popover keeps your last 20 successful queries in GSettings with a Clear button.</li>
+              </ul>
             </div>
             <figure class="workflow-media">
               <picture>
@@ -211,7 +325,7 @@
                 <source srcset="/assets/img/workflow-query.avif" type="image/avif">
                 <img src="/assets/img/workflow-query.png" width="1004" height="270" loading="lazy" alt="JSONPath query drawer running $..city returning 3 matches: Pune, Bengaluru, and Berlin">
               </picture>
-              <figcaption>Live JSONPath output appears below the document with a match count and copy action.</figcaption>
+              <figcaption>Live JSONPath output appears below the document with a match count, copy button, and open-in-tab action.</figcaption>
             </figure>
           </article>
         </div>
@@ -223,11 +337,106 @@
       </div>
     </section>
 
+    <!-- Use Cases -->
+    <section class="section section-alt" id="use-cases" aria-labelledby="use-cases-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="use-cases-heading">Built for everyday JSON workflows.</h2>
+          <p class="section-intro">Practical ways developers use JsonLens alongside their existing tools.</p>
+        </div>
+
+        <div class="use-case-grid">
+          <article class="use-case">
+            <svg class="ui-icon use-case-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg>
+            <h3>Inspect API responses</h3>
+            <p>Expand deeply nested payloads one level at a time, follow breadcrumbs, and copy exact paths to fields without losing your place.</p>
+          </article>
+
+          <article class="use-case">
+            <svg class="ui-icon use-case-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            <h3>Debug configuration files</h3>
+            <p>Catch trailing commas, bad quotes, or misplaced braces in Raw View with exact line and column coordinates and one-click error jumping.</p>
+          </article>
+
+          <article class="use-case">
+            <svg class="ui-icon use-case-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <h3>Extract structured data</h3>
+            <p>Use search or JSONPath predicates to pull matching IDs, names, or nested objects out of large documents into their own tab.</p>
+          </article>
+
+          <article class="use-case">
+            <svg class="ui-icon use-case-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <h3>Work with terminal output</h3>
+            <p>Pipe JSON directly from <code>curl</code>, scripts, or log files into a tabbed graphical tree instead of scrolling through raw wrapped lines.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why JsonLens -->
+    <section class="section" id="why" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-heading">Your JSON workflow, right on your Linux desktop.</h2>
+          <p class="section-intro">Designed as a focused desktop companion rather than an all-in-one editor or hosted web tool.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item">
+            <h3>Native Linux experience</h3>
+            <p>Built with Rust, GTK4, Libadwaita, and GtkSourceView 5 for light/dark theme integration, native tabs, and keyboard-first navigation.</p>
+          </div>
+          <div class="why-item">
+            <h3>Focused JSON exploration</h3>
+            <p>A dedicated tree-based interface with lazy row loading, breadcrumbs, and context-menu actions built specifically for JSON data.</p>
+          </div>
+          <div class="why-item">
+            <h3>Developer-oriented tools</h3>
+            <p>JSONPath queries, key/value regex search, background syntax validation, formatting, minifying, and CLI piping in one window.</p>
+          </div>
+          <div class="why-item">
+            <h3>Local workflow</h3>
+            <p>Inspect files directly on your machine without uploading payloads to an online viewer. Only opt-in query strings are saved locally in GSettings.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap why-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Approach</th>
+                <th scope="col">JsonLens distinction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Online JSON viewers</td>
+                <td>Local desktop workflow</td>
+              </tr>
+              <tr>
+                <td>Terminal-only tools</td>
+                <td>Graphical tree exploration</td>
+              </tr>
+              <tr>
+                <td>General-purpose editors</td>
+                <td>Dedicated JSON inspection features</td>
+              </tr>
+              <tr>
+                <td>Browser-based utilities</td>
+                <td>Native Linux application</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- JSONPath Examples -->
     <section class="section section-alt" id="examples" aria-labelledby="examples-heading">
       <div class="container">
         <div class="section-head">
           <h2 id="examples-heading">JSONPath examples</h2>
-          <p class="section-intro">Every output below comes from running <code>jsonlens-core::evaluate_query</code> on <code>orders.json</code>.</p>
+          <p class="section-intro">Every output below comes from running the actual JsonLens JSONPath engine (<code>jsonlens-core::evaluate_query</code>) on <code>orders.json</code>.</p>
         </div>
 
         <details class="sample-doc">
@@ -321,149 +530,330 @@
       </div>
     </section>
 
+    <!-- CLI & Piping -->
     <section class="section" id="cli" aria-labelledby="cli-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="cli-heading">CLI and piping</h2>
-          <p class="section-intro">Open local files in tabs or pipe JSON directly from stdout.</p>
+          <h2 id="cli-heading">Fits naturally into your terminal workflow.</h2>
+          <p class="section-intro">Open local JSON files directly in tabs or pipe JSON output from other commands into JsonLens.</p>
         </div>
 
         <div class="cli-list">
-          <div class="code-block">
-            <pre><code>jsonlens config.json</code></pre>
-            <button class="copy-btn" type="button" data-copy="jsonlens config.json" aria-label="Copy command jsonlens config.json" hidden>
-              <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-              <span>Copy</span>
-            </button>
+          <div class="cli-item">
+            <span class="row-label">Open a single file</span>
+            <div class="code-block">
+              <pre><code>jsonlens config.json</code></pre>
+              <button class="copy-btn" type="button" data-copy="jsonlens config.json" aria-label="Copy command jsonlens config.json" hidden>
+                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
-          <div class="code-block">
-            <pre><code>jsonlens first.json second.json</code></pre>
-            <button class="copy-btn" type="button" data-copy="jsonlens first.json second.json" aria-label="Copy command to open two files" hidden>
-              <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-              <span>Copy</span>
-            </button>
+          <div class="cli-item">
+            <span class="row-label">Open multiple files in tabs</span>
+            <div class="code-block">
+              <pre><code>jsonlens first.json second.json</code></pre>
+              <button class="copy-btn" type="button" data-copy="jsonlens first.json second.json" aria-label="Copy command to open two files" hidden>
+                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
-          <div class="code-block">
-            <pre><code>curl -s https://api.github.com/repos/yashG0/jsonlens | jsonlens</code></pre>
-            <button class="copy-btn" type="button" data-copy="curl -s https://api.github.com/repos/yashG0/jsonlens | jsonlens" aria-label="Copy curl pipe command" hidden>
-              <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-              <span>Copy</span>
-            </button>
+          <div class="cli-item">
+            <span class="row-label">Pipe an API response</span>
+            <div class="code-block">
+              <pre><code>curl -s https://api.github.com/repos/yashG0/jsonlens | jsonlens</code></pre>
+              <button class="copy-btn" type="button" data-copy="curl -s https://api.github.com/repos/yashG0/jsonlens | jsonlens" aria-label="Copy curl pipe command" hidden>
+                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
-          <div class="code-block">
-            <pre><code>cat payload.json | jsonlens -</code></pre>
-            <button class="copy-btn" type="button" data-copy="cat payload.json | jsonlens -" aria-label="Copy stdin dash command" hidden>
-              <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-              <span>Copy</span>
-            </button>
+          <div class="cli-item">
+            <span class="row-label">Read explicitly from stdin</span>
+            <div class="code-block">
+              <pre><code>cat payload.json | jsonlens -</code></pre>
+              <button class="copy-btn" type="button" data-copy="cat payload.json | jsonlens -" aria-label="Copy stdin dash command" hidden>
+                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Installation -->
     <section class="section section-alt" id="install" aria-labelledby="install-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="install-heading">Install (build from source)</h2>
-          <p class="section-intro">No prebuilt binary download is published yet. Build tag <code>v1.3.0</code> from source with Meson and Cargo or with the included Flatpak manifest.</p>
+          <h2 id="install-heading">Get started with JsonLens.</h2>
+          <p class="section-intro">Choose the installation method that works for your Linux setup.</p>
         </div>
 
-        <p class="prereqs">
-          <strong>Prerequisites:</strong> Rust &amp; Cargo (edition 2021), Meson &ge; 1.0, Ninja, GTK &ge; 4.16, Libadwaita &ge; 1.6, and GtkSourceView &ge; 5.12.
+        <p class="status-note">
+          <strong>Current availability:</strong> JsonLens is not yet published on Flathub and has no prebuilt binary download. Building tag <code>v1.3.0</code> from source is the current supported way to install it.
         </p>
 
         <div class="install-columns">
+          <!-- Method 1: Meson + Cargo -->
           <div class="install-col">
-            <h3>Meson + Cargo (local user)</h3>
-            <p class="install-note">Installs the binary, icons, desktop entry, GSettings schema, and MIME types into <code>~/.local</code>.</p>
-            <div class="code-block code-block-tall">
-              <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git
-cd jsonlens
-meson setup build --prefix="$HOME/.local" --buildtype=release
-meson compile -C build
-meson install -C build
-jsonlens</code></pre>
-              <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git&#10;cd jsonlens&#10;meson setup build --prefix=&quot;$HOME/.local&quot; --buildtype=release&#10;meson compile -C build&#10;meson install -C build&#10;jsonlens" aria-label="Copy Meson build commands" hidden>
-                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Copy</span>
-              </button>
-            </div>
+            <h3>Build from source (Meson + Cargo)</h3>
+            <p class="install-note">Installs the binary, icons, desktop entry, GSettings schema, and MIME types into <code>~/.local</code> without needing root permissions.</p>
+
+            <details class="inline-disclosure">
+              <summary>Prerequisites</summary>
+              <ul class="prereq-list">
+                <li><strong>Rust &amp; Cargo</strong> (edition 2021)</li>
+                <li><strong>Meson &ge; 1.0</strong> and <strong>Ninja</strong></li>
+                <li>Development libraries: <strong>GTK &ge; 4.16</strong>, <strong>Libadwaita &ge; 1.6</strong>, and <strong>GtkSourceView &ge; 5.12</strong></li>
+              </ul>
+            </details>
+
+            <ol class="install-steps">
+              <li>
+                <span class="step-title">Clone release tag <code>v1.3.0</code></span>
+                <div class="code-block">
+                  <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git &amp;&amp; cd jsonlens</code></pre>
+                  <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git &amp;&amp; cd jsonlens" aria-label="Copy clone command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Configure the release build</span>
+                <div class="code-block">
+                  <pre><code>meson setup build --prefix="$HOME/.local" --buildtype=release</code></pre>
+                  <button class="copy-btn" type="button" data-copy="meson setup build --prefix=&quot;$HOME/.local&quot; --buildtype=release" aria-label="Copy meson setup command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Compile the application</span>
+                <div class="code-block">
+                  <pre><code>meson compile -C build</code></pre>
+                  <button class="copy-btn" type="button" data-copy="meson compile -C build" aria-label="Copy meson compile command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Install for your user</span>
+                <div class="code-block">
+                  <pre><code>meson install -C build</code></pre>
+                  <button class="copy-btn" type="button" data-copy="meson install -C build" aria-label="Copy meson install command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Launch JsonLens</span>
+                <div class="code-block">
+                  <pre><code>jsonlens</code></pre>
+                  <button class="copy-btn" type="button" data-copy="jsonlens" aria-label="Copy launch command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+            </ol>
+            <p class="expected-result"><strong>Expected result:</strong> The JsonLens window opens ready to drop, paste, or open a JSON file, and appears in your desktop launcher for <code>.json</code> and <code>.jsonl</code> files.</p>
           </div>
 
+          <!-- Method 2: Flatpak local manifest -->
           <div class="install-col">
             <h3>Flatpak (local manifest)</h3>
-            <p class="install-note">Uses <code>build-aux/me.yashgaurkar.JsonLens.json</code> targeting GNOME Runtime 51. Requires <code>flatpak-builder</code>.</p>
-            <div class="code-block code-block-tall">
-              <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git
-cd jsonlens
-flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json
-flatpak run me.yashgaurkar.JsonLens</code></pre>
-              <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git&#10;cd jsonlens&#10;flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json&#10;flatpak run me.yashgaurkar.JsonLens" aria-label="Copy Flatpak build commands" hidden>
-                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Copy</span>
-              </button>
-            </div>
+            <p class="install-note"><code>flatpak-builder</code> builds JsonLens inside an isolated sandbox using the local manifest at <code>build-aux/me.yashgaurkar.JsonLens.json</code> (targeting <code>org.gnome.Platform</code> 51). This avoids installing GTK development headers on your host system.</p>
+
+            <details class="inline-disclosure">
+              <summary>Prerequisites</summary>
+              <ul class="prereq-list">
+                <li><strong>Flatpak</strong> and <strong>flatpak-builder</strong></li>
+                <li><code>org.gnome.Platform//51</code> and <code>org.gnome.Sdk//51</code></li>
+                <li><code>org.freedesktop.Sdk.Extension.rust-stable//25.08</code> (or matching SDK branch)</li>
+              </ul>
+            </details>
+
+            <ol class="install-steps">
+              <li>
+                <span class="step-title">Clone release tag <code>v1.3.0</code></span>
+                <div class="code-block">
+                  <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git &amp;&amp; cd jsonlens</code></pre>
+                  <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git &amp;&amp; cd jsonlens" aria-label="Copy clone command for Flatpak" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Build and install the local Flatpak</span>
+                <div class="code-block">
+                  <pre><code>flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json</code></pre>
+                  <button class="copy-btn" type="button" data-copy="flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json" aria-label="Copy flatpak-builder command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span class="step-title">Launch the Flatpak</span>
+                <div class="code-block">
+                  <pre><code>flatpak run me.yashgaurkar.JsonLens</code></pre>
+                  <button class="copy-btn" type="button" data-copy="flatpak run me.yashgaurkar.JsonLens" aria-label="Copy flatpak run command" hidden>
+                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+              </li>
+            </ol>
+            <p class="expected-result"><strong>Expected result:</strong> Installs <code>me.yashgaurkar.JsonLens</code> for your user and launches it in the GNOME Platform 51 runtime.</p>
           </div>
         </div>
+
+        <details class="disclosure install-troubleshoot">
+          <summary>Troubleshooting common build issues</summary>
+          <dl class="faq-list">
+            <dt><code>jsonlens: command not found</code> after <code>meson install</code></dt>
+            <dd>Make sure <code>$HOME/.local/bin</code> is on your shell <code>PATH</code>, or launch it directly with <code>~/.local/bin/jsonlens</code>.</dd>
+
+            <dt>Missing GTK4, Libadwaita, or GtkSourceView headers during compile</dt>
+            <dd>Cargo compiles bindings against system <code>pkg-config</code> libraries. Confirm <code>gtk4 &gt;= 4.16</code>, <code>libadwaita-1 &gt;= 1.6</code>, and <code>gtksourceview-5 &gt;= 5.12</code> development packages are installed (or use the Flatpak manifest instead).</dd>
+
+            <dt><code>meson setup</code> reports an older Meson version</dt>
+            <dd>The project requires <code>meson_version: &gt;= 1.0.0</code>. Upgrade Meson via your package manager or a Python virtual environment.</dd>
+
+            <dt><code>jsonlens --version</code> exits with an unknown option error</dt>
+            <dd>The GTK application launcher provides <code>--help</code> rather than <code>--version</code>. Check the version in the app's About dialog (<code>v1.3.0</code>).</dd>
+          </dl>
+        </details>
       </div>
     </section>
 
+    <!-- Shortcuts & FAQ -->
     <section class="section" id="reference" aria-labelledby="reference-heading">
       <div class="container narrow-container">
         <h2 id="reference-heading">Shortcuts &amp; FAQ</h2>
 
         <details class="disclosure">
           <summary>Keyboard shortcuts</summary>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Shortcut</th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open JSON or JSON Lines file</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload active file from disk</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>New tab / Close current tab</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste JSON from clipboard</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> / <kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Switch to Tree / Raw view</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Jump between Tree and Raw view</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Toggle search bar (Tree or Raw view)</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Toggle JSONPath query drawer</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format / pretty-print JSON</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minify JSON</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show keyboard shortcuts dialog</td></tr>
-                <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit application</td></tr>
-              </tbody>
-            </table>
+          <div class="shortcut-groups">
+            <div class="shortcut-group">
+              <h3>Navigation</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Switch to Tree View</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Switch to Raw View</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Jump between Tree and Raw view</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>New tab / Close current tab</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="shortcut-group">
+              <h3>Search</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find in Tree or Raw JSON</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="shortcut-group">
+              <h3>JSONPath</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Toggle JSONPath query bar</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="shortcut-group">
+              <h3>Editing</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format / pretty-print JSON</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minify JSON</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste JSON from clipboard (when not typing)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="shortcut-group">
+              <h3>Application actions</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open JSON or JSON Lines file</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload active file from disk</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show keyboard shortcuts dialog</td></tr>
+                    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit application</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </details>
 
         <details class="disclosure">
           <summary>Frequently asked questions</summary>
           <dl class="faq-list">
-            <dt>What happens when I open a very large file?</dt>
-            <dd>Files over <strong>1 MiB</strong> or containing any line over <strong>100,000 bytes</strong> skip the raw editor buffer, keep the original bytes in memory as <code>Arc&lt;str&gt;</code>, show a spinner while parsing in the background, and open directly in Tree View. Raw View shows a read-only notice with Copy and Save As; Format, Minify, and Jump between views are disabled.</dd>
+            <dt>What is JsonLens?</dt>
+            <dd>A native JSON viewer, formatter, and inspector for Linux built with Rust, GTK4, Libadwaita, and GtkSourceView 5. It combines a lazy collapsible Tree View, a syntax-highlighted Raw editor, search, and JSONPath filtering in one desktop window.</dd>
 
-            <dt>How are JSON Lines (<code>.jsonl</code> / <code>.ndjson</code>) files handled?</dt>
-            <dd>Each non-blank physical line is parsed separately with its exact line number. Invalid lines stay inline without hiding valid records. Save As, Format, and Minify are disabled so a JSON Lines file is never silently rewritten as a JSON array.</dd>
+            <dt>Which Linux environments does it support?</dt>
+            <dd>It targets Linux desktops that provide GTK &ge; 4.16, Libadwaita &ge; 1.6, and GtkSourceView &ge; 5.12 (or the GNOME Platform 51 Flatpak runtime). It follows the GNOME Human Interface Guidelines and syncs light/dark colors with your system style manager.</dd>
 
-            <dt>What does JSONPath query history store?</dt>
-            <dd>Only the last 20 successful query strings are saved in GSettings—never document contents or results. Filter expressions can contain sensitive values, so you can disable saving or clear history at any time from the history popover.</dd>
+            <dt>Is JsonLens open source?</dt>
+            <dd>Yes. JsonLens is released under the GNU General Public License v3.0 or later (<code>GPL-3.0-or-later</code>). Full source code is hosted on <a href="https://github.com/yashG0/jsonlens" rel="noopener">GitHub</a>.</dd>
 
-            <dt>Why is there no binary download?</dt>
-            <dd>JsonLens is currently distributed as source code under GPL-3.0-or-later. Use the Meson + Cargo commands or the local Flatpak manifest above to build tag <code>v1.3.0</code>.</dd>
+            <dt>Does it require an internet connection?</dt>
+            <dd>No. JsonLens inspects local files and piped stdin entirely on your machine. You only need network access when cloning or building dependencies from source.</dd>
 
-            <dt>Does JsonLens edit values directly in Tree View or validate JSON Schemas?</dt>
-            <dd>No. Tree View is for inspection, search, copying, and jumping to Raw View. Editing happens in Raw View for files within the editor size limits.</dd>
+            <dt>How do I install it?</dt>
+            <dd>Currently there is no Flathub listing or prebuilt binary release. Follow the <a href="#install">Meson + Cargo or local Flatpak manifest steps</a> above to build tag <code>v1.3.0</code>.</dd>
+
+            <dt>Can I edit JSON?</dt>
+            <dd>Yes, in Raw View with background validation, Format, Minify, and unsaved-changes protection (Cancel / Discard / Save). Tree View is for inspection, search, and copying. Files over <strong>1 MiB</strong> or with any line over <strong>100,000 bytes</strong> open read-only directly in Tree View, and JSON Lines (<code>.jsonl</code> / <code>.ndjson</code>) files open read-only to protect line structure.</dd>
+
+            <dt>Does it support JSONPath?</dt>
+            <dd>Yes. Open the query drawer with <kbd>Ctrl</kbd>+<kbd>L</kbd> for dot/bracket notation, negative indices, slices, wildcards, recursive descent, and filter predicates. An opt-in history popover stores only the last 20 successful query strings in GSettings (never document contents or results) and can be cleared or disabled at any time.</dd>
+
+            <dt>Can I use it from the terminal?</dt>
+            <dd>Yes. Pass one or more filenames (<code>jsonlens a.json b.json</code>) or pipe JSON through stdin (<code>curl -s ... | jsonlens</code> or <code>cat data.json | jsonlens -</code>).</dd>
+
+            <dt>Where can I report bugs or request features?</dt>
+            <dd>Open an issue on the <a href="https://github.com/yashG0/jsonlens/issues" rel="noopener">JsonLens GitHub issue tracker</a>.</dd>
           </dl>
         </details>
       </div>
@@ -472,12 +862,22 @@ flatpak run me.yashgaurkar.JsonLens</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>JsonLens &middot; JSON viewer for Linux &middot; <a href="https://github.com/yashG0/jsonlens/blob/v1.3.0/COPYING">GPL-3.0-or-later</a></p>
+      <div class="footer-brand">
+        <a class="brand footer-brand-link" href="#top">
+          <img src="/assets/icons/icon.svg" width="24" height="24" alt="">
+          <span>JsonLens</span>
+        </a>
+        <p>Native JSON viewer and formatter for Linux &middot; <code>v1.3.0</code></p>
+      </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="https://github.com/yashG0/jsonlens">Source</a>
-        <a href="https://github.com/yashG0/jsonlens/issues">Issues</a>
-        <a href="https://github.com/yashG0/jsonlens/blob/v1.3.0/CHANGELOG.md">Changelog</a>
-        <a href="https://github.com/yashG0/jsonlens/blob/v1.3.0/COPYING">License</a>
+        <a href="#features">Features</a>
+        <a href="#examples">JSONPath</a>
+        <a href="#cli">CLI</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/yashG0/jsonlens" rel="noopener">GitHub</a>
+        <a href="https://github.com/yashG0/jsonlens/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/yashG0/jsonlens/blob/v1.3.0/CHANGELOG.md" rel="noopener">Changelog</a>
+        <a href="https://github.com/yashG0/jsonlens/blob/v1.3.0/COPYING" rel="noopener">License</a>
       </nav>
     </div>
   </footer>

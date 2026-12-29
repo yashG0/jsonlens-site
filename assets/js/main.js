@@ -101,6 +101,95 @@
     });
   });
 
+  // Progressive demo video slot: loads real <video> when data-video-mp4/webm is supplied,
+  // otherwise reveals an honest fallback notice without fabricating media.
+  const demoFrame = document.getElementById("demo-frame");
+  const demoPlayBtn = document.getElementById("demo-play-btn");
+  const demoFallback = document.getElementById("demo-fallback");
+  const demoCloseBtn = document.getElementById("demo-close-btn");
+
+  if (demoFrame && demoPlayBtn) {
+    demoPlayBtn.addEventListener("click", () => {
+      const mp4 = demoFrame.getAttribute("data-video-mp4") || "";
+      const webm = demoFrame.getAttribute("data-video-webm") || "";
+      const isDark =
+        root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      const poster =
+        demoFrame.getAttribute(
+          isDark ? "data-poster-dark" : "data-poster-light"
+        ) || "";
+
+      if (mp4 || webm) {
+        const video = document.createElement("video");
+        video.className = "demo-video";
+        video.controls = true;
+        video.preload = "none";
+        video.playsInline = true;
+        if (poster) video.poster = poster;
+        if (webm) {
+          const s = document.createElement("source");
+          s.src = webm;
+          s.type = "video/webm";
+          video.appendChild(s);
+        }
+        if (mp4) {
+          const s = document.createElement("source");
+          s.src = mp4;
+          s.type = "video/mp4";
+          video.appendChild(s);
+        }
+        demoFrame.replaceChildren(video);
+        video.focus();
+        video.play().catch(() => {
+          // Leave native controls visible if autoplay is blocked.
+        });
+        announce("Loaded JsonLens demo video.");
+      } else if (demoFallback) {
+        demoFallback.hidden = false;
+        if (demoCloseBtn) demoCloseBtn.focus();
+        announce("Demo video recording is not yet uploaded.");
+      }
+    });
+
+    if (demoCloseBtn && demoFallback) {
+      demoCloseBtn.addEventListener("click", () => {
+        demoFallback.hidden = true;
+        demoPlayBtn.focus();
+      });
+    }
+  }
+
+  // Highlight active section link in primary navigation.
+  const navLinks = Array.from(
+    document.querySelectorAll('.site-nav a[href^="#"]')
+  );
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (!visible.length) return;
+        const id = `#${visible[0].target.id}`;
+        navLinks.forEach((a) => {
+          if (a.getAttribute("href") === id) {
+            a.setAttribute("aria-current", "true");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.4] }
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+
   // Close mobile menu after navigating via an anchor link.
   const mobileMenu = document.querySelector(".mobile-menu");
   if (mobileMenu) {
