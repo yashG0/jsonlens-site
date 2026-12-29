@@ -1,11 +1,11 @@
 {
   "name": "JsonLens",
   "short_name": "JsonLens",
-  "description": "Native GNOME JSON viewer and Linux JSON formatter",
+  "description": "JSON viewer and formatter for Linux",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1b1b1f",
-  "theme_color": "#3584e4",
+  "theme_color": "#1f5fb0",
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",

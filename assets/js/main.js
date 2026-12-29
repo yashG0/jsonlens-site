@@ -2,28 +2,8 @@
   "use strict";
 
   const root = document.documentElement;
-  const toggle = document.getElementById("theme-toggle");
+  const switcher = document.getElementById("theme-switch");
   const status = document.getElementById("live-status");
-
-  // Restore saved theme choice if present.
-  try {
-    const saved = localStorage.getItem("jsonlens-theme");
-    if (saved === "light" || saved === "dark") {
-      root.setAttribute("data-theme", saved);
-    }
-  } catch {
-    // Storage may be unavailable in strict privacy modes.
-  }
-
-  function currentTheme() {
-    const explicit = root.getAttribute("data-theme");
-    if (explicit === "light" || explicit === "dark") {
-      return explicit;
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
 
   function announce(message) {
     if (!status) return;
@@ -33,28 +13,64 @@
     }, 20);
   }
 
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => {
-      const next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("jsonlens-theme", next);
-      } catch {
-        // Ignore storage errors.
-      }
-      toggle.setAttribute("aria-label", `Switch to ${next === "dark" ? "light" : "dark"} theme`);
-      announce(`Switched to ${next} theme.`);
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+    } else {
+      root.removeAttribute("data-theme");
+      mode = "system";
+    }
+    if (switcher) {
+      switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.setAttribute(
+          "aria-pressed",
+          String(btn.getAttribute("data-theme-value") === mode)
+        );
+      });
+    }
+    return mode;
+  }
+
+  // Restore saved preference before revealing the JS-only switch.
+  let initialMode = "system";
+  try {
+    const saved = localStorage.getItem("jsonlens-theme");
+    if (saved === "light" || saved === "dark") {
+      initialMode = saved;
+    }
+  } catch {
+    // Storage may be unavailable in strict privacy modes.
+  }
+  applyTheme(initialMode);
+
+  if (switcher) {
+    switcher.hidden = false;
+    switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-theme-value") || "system";
+        const applied = applyTheme(next);
+        try {
+          if (applied === "system") {
+            localStorage.removeItem("jsonlens-theme");
+          } else {
+            localStorage.setItem("jsonlens-theme", applied);
+          }
+        } catch {
+          // Ignore storage errors.
+        }
+        announce(`Theme set to ${applied}.`);
+      });
     });
   }
 
   // Enable copy buttons progressively.
-  const copyButtons = document.querySelectorAll(".copy-btn[data-copy]");
-  copyButtons.forEach((btn) => {
+  document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
     btn.hidden = false;
+    const labelSpan = btn.querySelector("span");
+    const originalLabel = labelSpan ? labelSpan.textContent : "Copy";
+
     btn.addEventListener("click", async () => {
       const text = btn.getAttribute("data-copy") || "";
-      const original = btn.textContent;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
@@ -68,16 +84,18 @@
           document.execCommand("copy");
           document.body.removeChild(area);
         }
-        btn.textContent = "Copied";
+        btn.classList.add("is-copied");
+        if (labelSpan) labelSpan.textContent = "Copied";
         announce("Copied to clipboard.");
         window.setTimeout(() => {
-          btn.textContent = original;
+          btn.classList.remove("is-copied");
+          if (labelSpan) labelSpan.textContent = originalLabel;
         }, 1600);
       } catch {
-        btn.textContent = "Failed";
+        if (labelSpan) labelSpan.textContent = "Failed";
         announce("Could not copy automatically.");
         window.setTimeout(() => {
-          btn.textContent = original;
+          if (labelSpan) labelSpan.textContent = originalLabel;
         }, 1600);
       }
     });
