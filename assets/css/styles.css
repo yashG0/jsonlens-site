@@ -1175,6 +1175,16 @@ kbd {
   cursor: pointer;
 }
 
+.shortcuts-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.shortcut-key {
+  white-space: nowrap;
+}
+
 .shortcut-groups {
   display: grid;
   gap: 1rem;
@@ -1289,45 +1299,205 @@ tr:last-child td {
 }
 
 /* Touch targets & small screens */
+/* Smooth subtle menu reveal when reduced motion is not requested */
+@keyframes menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu[open] .mobile-menu-panel {
+    animation: menu-reveal 140ms ease-out;
+  }
+}
+
+/* Mobile-only polish (desktop >= 768px remains unchanged) */
 @media (max-width: 767px) {
   .copy-btn {
     min-height: 44px;
   }
+
   .theme-btn {
     min-width: 44px;
     min-height: 44px;
+  }
+
+  /* Prevent floating Copy buttons from overlapping scrollable code/commands */
+  .code-block:has(.copy-btn:not([hidden])) {
+    display: flex;
+    align-items: stretch;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .code-block:has(.copy-btn:not([hidden])) pre {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.82rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-block:has(.copy-btn:not([hidden])) .copy-btn {
+    position: static;
+    flex: 0 0 auto;
+    align-self: stretch;
+    border: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    background-color: var(--surface);
+    padding: 0 0.75rem;
+    min-height: 44px;
+  }
+
+  .code-block:has(.copy-btn:not([hidden])) .copy-btn:active {
+    background-color: var(--bg-alt);
+  }
+
+  /* Ensure sample-doc code padding keeps clean spacing inside disclosure */
+  .sample-doc pre {
+    font-size: 0.8rem;
+  }
+
+  /* Keep View orders.json & inline code chips readable without cramped line wrap */
+  .sample-doc summary,
+  .inline-disclosure summary,
+  .demo-outline summary {
+    min-height: 48px;
+    gap: 0.35rem;
+  }
+
+  .disclosure summary {
+    min-height: 54px;
+  }
+
+  /* Subtle separation between stacked Meson and Flatpak install sections */
+  .install-col {
+    padding: 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+  }
+
+  .install-col .inline-disclosure {
+    background-color: var(--bg-alt);
+  }
+
+  .install-steps {
+    padding-left: 1.2rem;
+    gap: 1rem;
+  }
+
+  .workflow {
+    padding-block: 2rem;
+  }
+
+  .query-row {
+    padding-block: 1.1rem;
+  }
+
+  .result-pre {
+    font-size: 0.82rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .footer-links {
+    gap: 0.1rem 0.75rem;
+  }
+
+  /* Mobile menu slightly wider with comfortable tap rows */
+  .mobile-menu-panel {
+    min-width: 13.5rem;
+  }
+
+  /* Prevent hero path badges from overflowing 320-375px screens */
+  .path-highlight {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .use-case {
+    padding: 1.1rem;
+  }
+}
+
+/* Stack hero CTAs full-width on narrow phones */
+@media (max-width: 520px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-actions .hero-link {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .demo-fallback-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .demo-fallback-actions .btn {
+    width: 100%;
   }
 }
 
 @media (max-width: 359px) {
   .container {
-    padding-inline: 0.75rem;
+    padding-inline: 1rem;
   }
   .header-inner {
     gap: 0.35rem;
   }
   .brand {
     font-size: 0.92rem;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
   .brand img {
     width: 24px;
     height: 24px;
   }
   .header-controls {
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
   .theme-btn {
-    min-width: 34px;
-    min-height: 40px;
+    min-width: 36px;
+    min-height: 44px;
   }
   .mobile-menu-toggle {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0 0.5rem;
   }
   .mobile-menu-toggle span {
     display: none;
+  }
+  .shortcuts-table td,
+  .shortcuts-table th {
+    padding-inline: 0.3rem;
+    font-size: 0.85rem;
   }
 }
 

@@ -753,17 +753,19 @@
 
         <details class="disclosure">
           <summary>Keyboard shortcuts</summary>
+          <p class="shortcuts-note">Applies when using JsonLens on a Linux desktop with a physical keyboard.</p>
           <div class="shortcut-groups">
             <div class="shortcut-group">
               <h3>Navigation</h3>
               <div class="table-wrap">
-                <table>
+                <table class="shortcuts-table">
                   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
                   <tbody>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Switch to Tree View</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Switch to Raw View</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Jump between Tree and Raw view</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>New tab / Close current tab</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Switch to Tree View</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Switch to Raw View</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Jump between Tree and Raw view</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>New tab</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Close current tab</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -772,10 +774,10 @@
             <div class="shortcut-group">
               <h3>Search</h3>
               <div class="table-wrap">
-                <table>
+                <table class="shortcuts-table">
                   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
                   <tbody>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find in Tree or Raw JSON</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find in Tree or Raw JSON</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -784,10 +786,10 @@
             <div class="shortcut-group">
               <h3>JSONPath</h3>
               <div class="table-wrap">
-                <table>
+                <table class="shortcuts-table">
                   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
                   <tbody>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Toggle JSONPath query bar</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Toggle JSONPath query bar</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -796,12 +798,12 @@
             <div class="shortcut-group">
               <h3>Editing</h3>
               <div class="table-wrap">
-                <table>
+                <table class="shortcuts-table">
                   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
                   <tbody>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format / pretty-print JSON</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minify JSON</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste JSON from clipboard (when not typing)</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Format / pretty-print JSON</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Minify JSON</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste JSON from clipboard (when not typing)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -810,14 +812,14 @@
             <div class="shortcut-group">
               <h3>Application actions</h3>
               <div class="table-wrap">
-                <table>
+                <table class="shortcuts-table">
                   <thead><tr><th scope="col">Shortcut</th><th scope="col">Action</th></tr></thead>
                   <tbody>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open JSON or JSON Lines file</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload active file from disk</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show keyboard shortcuts dialog</td></tr>
-                    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit application</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open JSON or JSON Lines file</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload active file from disk</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Show keyboard shortcuts dialog</td></tr>
+                    <tr><td class="shortcut-key"><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Quit application</td></tr>
                   </tbody>
                 </table>
               </div>

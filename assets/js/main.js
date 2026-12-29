@@ -190,13 +190,25 @@
     sections.forEach((s) => observer.observe(s));
   }
 
-  // Close mobile menu after navigating via an anchor link.
+  // Close mobile menu after navigating via an anchor link, clicking outside, or pressing Escape.
   const mobileMenu = document.querySelector(".mobile-menu");
   if (mobileMenu) {
+    const mobileToggle = mobileMenu.querySelector(".mobile-menu-toggle");
     mobileMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mobileMenu.open = false;
       });
+    });
+    document.addEventListener("click", (event) => {
+      if (mobileMenu.open && !mobileMenu.contains(event.target)) {
+        mobileMenu.open = false;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileMenu.open) {
+        mobileMenu.open = false;
+        if (mobileToggle) mobileToggle.focus();
+      }
     });
   }
 })();
