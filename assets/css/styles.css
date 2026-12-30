@@ -697,7 +697,7 @@ kbd {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1014 / 648;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background-color: #141418;
