@@ -196,4 +196,19 @@
       }
     });
   }
+
+  // Progressive skeleton placeholder + fade-in for lazy-loaded screenshots.
+  document
+    .querySelectorAll(".tour-media picture img, .workflow-media picture img")
+    .forEach((img) => {
+      const pic = img.closest("picture");
+      if (!pic || img.complete) return;
+
+      pic.classList.add("is-loading");
+      const reveal = () => {
+        pic.classList.remove("is-loading");
+      };
+      img.addEventListener("load", reveal, { once: true });
+      img.addEventListener("error", reveal, { once: true });
+    });
 })();
