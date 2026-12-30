@@ -679,167 +679,48 @@
     <section class="section section-alt" id="install" aria-labelledby="install-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="install-heading">Get started with JsonLens</h2>
-          <p class="section-intro">Choose the installation option that fits your Linux setup.</p>
+          <h2 id="install-heading">Install JsonLens</h2>
+          <p class="section-intro">Get JsonLens running on Linux in three quick steps.</p>
         </div>
 
-        <!-- Recommended: Live v1.3.0 Flatpak Bundle from GitHub Releases -->
-        <div class="release-banner">
-          <div class="release-banner-copy">
-            <p class="release-label">Recommended &middot; Official release asset</p>
-            <h3>Download Flatpak bundle (<code>v1.3.0</code>)</h3>
-            <p>Install the verified single-file Flatpak published on <a href="https://github.com/yashG0/jsonlens/releases/tag/v1.3.0" rel="noopener">GitHub Releases</a> (requires <code>org.gnome.Platform//51</code> from Flathub). JsonLens is not yet listed on Flathub, and Debian, AppImage, Windows, and macOS packages are not published yet.</p>
-            <p class="checksum">SHA-256: <code>3e619e854a8c1e586287e2b7167d9737fed7017cd5404714bec2d0cef60be8ee</code></p>
-          </div>
-          <div class="release-banner-actions">
-            <a class="btn btn-primary" href="https://github.com/yashG0/jsonlens/releases/download/v1.3.0/JsonLens-1.3.0-x86_64.flatpak" rel="noopener">Download .flatpak (831 KB)</a>
-            <div class="code-block release-cmd">
-              <pre><code>flatpak install --user JsonLens-1.3.0-x86_64.flatpak</code></pre>
-              <button class="copy-btn" type="button" data-copy="flatpak install --user JsonLens-1.3.0-x86_64.flatpak" aria-label="Copy flatpak install command" hidden>
-                <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                <span>Copy</span>
-              </button>
+        <!-- Simple 3-step Flatpak install for everyday users -->
+        <div class="easy-install">
+          <div class="easy-install-head">
+            <div>
+              <span class="step-num">Recommended &middot; Official v1.3.0 release</span>
+              <h3>Download &amp; install (Flatpak)</h3>
             </div>
-          </div>
-        </div>
-
-        <div class="install-columns">
-          <!-- Method 01: Build from source -->
-          <div class="install-col">
-            <h3>Method 01 &mdash; Build from source (Meson + Cargo)</h3>
-            <p class="install-note">Installs the binary, icons, desktop entry, GSettings schema, and MIME types into <code>~/.local</code> without needing root permissions.</p>
-
-            <details class="inline-disclosure">
-              <summary>Prerequisites</summary>
-              <ul class="prereq-list">
-                <li><strong>Rust &amp; Cargo</strong> (edition 2021)</li>
-                <li><strong>Meson &ge; 1.0</strong> and <strong>Ninja</strong></li>
-                <li>Development libraries: <strong>GTK &ge; 4.16</strong>, <strong>Libadwaita &ge; 1.6</strong>, and <strong>GtkSourceView &ge; 5.12</strong></li>
-              </ul>
-            </details>
-
-            <ol class="install-steps">
-              <li>
-                <span class="step-title">Clone release tag <code>v1.3.0</code></span>
-                <div class="code-block">
-                  <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git</code></pre>
-                  <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git" aria-label="Copy git clone command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Enter the repository directory</span>
-                <div class="code-block">
-                  <pre><code>cd jsonlens</code></pre>
-                  <button class="copy-btn" type="button" data-copy="cd jsonlens" aria-label="Copy cd command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Configure the release build</span>
-                <div class="code-block">
-                  <pre><code>meson setup build --prefix="$HOME/.local" --buildtype=release</code></pre>
-                  <button class="copy-btn" type="button" data-copy="meson setup build --prefix=&quot;$HOME/.local&quot; --buildtype=release" aria-label="Copy meson setup command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Compile the application</span>
-                <div class="code-block">
-                  <pre><code>meson compile -C build</code></pre>
-                  <button class="copy-btn" type="button" data-copy="meson compile -C build" aria-label="Copy meson compile command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Install for your user</span>
-                <div class="code-block">
-                  <pre><code>meson install -C build</code></pre>
-                  <button class="copy-btn" type="button" data-copy="meson install -C build" aria-label="Copy meson install command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Launch JsonLens</span>
-                <div class="code-block">
-                  <pre><code>jsonlens</code></pre>
-                  <button class="copy-btn" type="button" data-copy="jsonlens" aria-label="Copy launch command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-            </ol>
-            <p class="expected-result"><strong>What gets installed:</strong> <code>~/.local/bin/jsonlens</code>, icons, desktop entry, GSettings schema, and MIME associations for <code>.json</code> and <code>.jsonl</code>.</p>
+            <a class="btn btn-primary" href="https://github.com/yashG0/jsonlens/releases/download/v1.3.0/JsonLens-1.3.0-x86_64.flatpak" rel="noopener">Download .flatpak (831 KB)</a>
           </div>
 
-          <!-- Method 02: Local Flatpak manifest -->
-          <div class="install-col">
-            <h3>Method 02 &mdash; Build from local Flatpak manifest</h3>
-            <p class="install-note">Builds JsonLens in an isolated sandbox using <code>build-aux/me.yashgaurkar.JsonLens.json</code> (GNOME Runtime 51), avoiding host GTK development headers.</p>
-
-            <details class="inline-disclosure">
-              <summary>Prerequisites</summary>
-              <ul class="prereq-list">
-                <li><strong>Flatpak</strong> and <strong>flatpak-builder</strong></li>
-                <li><code>org.gnome.Platform//51</code> and <code>org.gnome.Sdk//51</code></li>
-                <li><code>org.freedesktop.Sdk.Extension.rust-stable//26.08</code></li>
-              </ul>
-            </details>
-
-            <ol class="install-steps">
-              <li>
-                <span class="step-title">Clone release tag <code>v1.3.0</code></span>
+          <ol class="easy-steps">
+            <li>
+              <span class="easy-step-num" aria-hidden="true">1</span>
+              <div class="easy-step-body">
+                <span class="easy-step-title">Download the installer file</span>
+                <p>Save <code>JsonLens-1.3.0-x86_64.flatpak</code> from <a href="https://github.com/yashG0/jsonlens/releases/tag/v1.3.0" rel="noopener">GitHub Releases</a> into your <strong>Downloads</strong> folder.</p>
+              </div>
+            </li>
+            <li>
+              <span class="easy-step-num" aria-hidden="true">2</span>
+              <div class="easy-step-body">
+                <span class="easy-step-title">Install it</span>
+                <p>Double-click the file to open it in your software center, or run this command in a terminal:</p>
                 <div class="code-block">
-                  <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git</code></pre>
-                  <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git" aria-label="Copy clone command for Flatpak" hidden>
+                  <pre><code>flatpak install --user ~/Downloads/JsonLens-1.3.0-x86_64.flatpak</code></pre>
+                  <button class="copy-btn" type="button" data-copy="flatpak install --user ~/Downloads/JsonLens-1.3.0-x86_64.flatpak" aria-label="Copy flatpak install command" hidden>
                     <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                     <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
                     <span>Copy</span>
                   </button>
                 </div>
-              </li>
-              <li>
-                <span class="step-title">Enter the repository directory</span>
-                <div class="code-block">
-                  <pre><code>cd jsonlens</code></pre>
-                  <button class="copy-btn" type="button" data-copy="cd jsonlens" aria-label="Copy cd command for Flatpak" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Build and install the local Flatpak</span>
-                <div class="code-block">
-                  <pre><code>flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json</code></pre>
-                  <button class="copy-btn" type="button" data-copy="flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json" aria-label="Copy flatpak-builder command" hidden>
-                    <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-                    <span>Copy</span>
-                  </button>
-                </div>
-              </li>
-              <li>
-                <span class="step-title">Launch the Flatpak</span>
+              </div>
+            </li>
+            <li>
+              <span class="easy-step-num" aria-hidden="true">3</span>
+              <div class="easy-step-body">
+                <span class="easy-step-title">Open JsonLens</span>
+                <p>Launch <strong>JsonLens</strong> from your app menu, or run:</p>
                 <div class="code-block">
                   <pre><code>flatpak run me.yashgaurkar.JsonLens</code></pre>
                   <button class="copy-btn" type="button" data-copy="flatpak run me.yashgaurkar.JsonLens" aria-label="Copy flatpak run command" hidden>
@@ -848,16 +729,173 @@
                     <span>Copy</span>
                   </button>
                 </div>
-              </li>
-            </ol>
-            <p class="expected-result"><strong>What gets installed:</strong> <code>me.yashgaurkar.JsonLens</code> in your user Flatpak installation running on GNOME Platform 51.</p>
-          </div>
+              </div>
+            </li>
+          </ol>
+
+          <details class="install-details-meta">
+            <summary>Runtime requirements, checksum &amp; other platforms</summary>
+            <p>Requires <strong>Flatpak</strong> and <code>org.gnome.Platform//51</code> (installed automatically from Flathub during install). JsonLens is not yet listed on Flathub, and Debian, AppImage, Windows, and macOS packages are not published yet.</p>
+            <p class="checksum">SHA-256: <code>3e619e854a8c1e586287e2b7167d9737fed7017cd5404714bec2d0cef60be8ee</code></p>
+          </details>
         </div>
 
+        <!-- Developer build methods tucked cleanly away from everyday users -->
+        <details class="disclosure dev-install-disclosure">
+          <summary>For developers: Build from source (Meson or Flatpak manifest)</summary>
+          <div class="install-columns">
+            <div class="install-col">
+              <h3>Build from source (Meson + Cargo)</h3>
+              <p class="install-note">Installs the binary, icons, desktop entry, GSettings schema, and MIME types into <code>~/.local</code>.</p>
+
+              <details class="inline-disclosure">
+                <summary>Prerequisites</summary>
+                <ul class="prereq-list">
+                  <li><strong>Rust &amp; Cargo</strong> (edition 2021)</li>
+                  <li><strong>Meson &ge; 1.0</strong> and <strong>Ninja</strong></li>
+                  <li>Development libraries: <strong>GTK &ge; 4.16</strong>, <strong>Libadwaita &ge; 1.6</strong>, and <strong>GtkSourceView &ge; 5.12</strong></li>
+                </ul>
+              </details>
+
+              <ol class="install-steps">
+                <li>
+                  <span class="step-title">Clone release tag <code>v1.3.0</code></span>
+                  <div class="code-block">
+                    <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git</code></pre>
+                    <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git" aria-label="Copy git clone command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Enter the repository directory</span>
+                  <div class="code-block">
+                    <pre><code>cd jsonlens</code></pre>
+                    <button class="copy-btn" type="button" data-copy="cd jsonlens" aria-label="Copy cd command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Configure the release build</span>
+                  <div class="code-block">
+                    <pre><code>meson setup build --prefix="$HOME/.local" --buildtype=release</code></pre>
+                    <button class="copy-btn" type="button" data-copy="meson setup build --prefix=&quot;$HOME/.local&quot; --buildtype=release" aria-label="Copy meson setup command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Compile the application</span>
+                  <div class="code-block">
+                    <pre><code>meson compile -C build</code></pre>
+                    <button class="copy-btn" type="button" data-copy="meson compile -C build" aria-label="Copy meson compile command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Install for your user</span>
+                  <div class="code-block">
+                    <pre><code>meson install -C build</code></pre>
+                    <button class="copy-btn" type="button" data-copy="meson install -C build" aria-label="Copy meson install command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Launch JsonLens</span>
+                  <div class="code-block">
+                    <pre><code>jsonlens</code></pre>
+                    <button class="copy-btn" type="button" data-copy="jsonlens" aria-label="Copy launch command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+              </ol>
+              <p class="expected-result"><strong>What gets installed:</strong> <code>~/.local/bin/jsonlens</code>, icons, desktop entry, GSettings schema, and MIME associations for <code>.json</code> and <code>.jsonl</code>.</p>
+            </div>
+
+            <div class="install-col">
+              <h3>Build from local Flatpak manifest</h3>
+              <p class="install-note">Builds JsonLens in an isolated sandbox using <code>build-aux/me.yashgaurkar.JsonLens.json</code> (GNOME Runtime 51).</p>
+
+              <details class="inline-disclosure">
+                <summary>Prerequisites</summary>
+                <ul class="prereq-list">
+                  <li><strong>Flatpak</strong> and <strong>flatpak-builder</strong></li>
+                  <li><code>org.gnome.Platform//51</code> and <code>org.gnome.Sdk//51</code></li>
+                  <li><code>org.freedesktop.Sdk.Extension.rust-stable//26.08</code></li>
+                </ul>
+              </details>
+
+              <ol class="install-steps">
+                <li>
+                  <span class="step-title">Clone release tag <code>v1.3.0</code></span>
+                  <div class="code-block">
+                    <pre><code>git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git</code></pre>
+                    <button class="copy-btn" type="button" data-copy="git clone --branch v1.3.0 --depth 1 https://github.com/yashG0/jsonlens.git" aria-label="Copy clone command for Flatpak" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Enter the repository directory</span>
+                  <div class="code-block">
+                    <pre><code>cd jsonlens</code></pre>
+                    <button class="copy-btn" type="button" data-copy="cd jsonlens" aria-label="Copy cd command for Flatpak" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Build and install the local Flatpak</span>
+                  <div class="code-block">
+                    <pre><code>flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json</code></pre>
+                    <button class="copy-btn" type="button" data-copy="flatpak-builder --user --install --force-clean build-dir build-aux/me.yashgaurkar.JsonLens.json" aria-label="Copy flatpak-builder command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-title">Launch the Flatpak</span>
+                  <div class="code-block">
+                    <pre><code>flatpak run me.yashgaurkar.JsonLens</code></pre>
+                    <button class="copy-btn" type="button" data-copy="flatpak run me.yashgaurkar.JsonLens" aria-label="Copy flatpak run command" hidden>
+                      <svg class="ui-icon copy-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="ui-icon check-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </li>
+              </ol>
+              <p class="expected-result"><strong>What gets installed:</strong> <code>me.yashgaurkar.JsonLens</code> in your user Flatpak installation running on GNOME Platform 51.</p>
+            </div>
+          </div>
+        </details>
+
         <details class="disclosure install-troubleshoot">
-          <summary>Troubleshooting common build issues</summary>
+          <summary>Troubleshooting</summary>
           <dl class="faq-list">
-            <dt><code>jsonlens: command not found</code> after <code>meson install</code></dt>
+            <dt><code>jsonlens: command not found</code> after building with Meson</dt>
             <dd>Ensure <code>$HOME/.local/bin</code> is on your shell <code>PATH</code>, or launch directly via <code>~/.local/bin/jsonlens</code>.</dd>
 
             <dt>Missing GTK4, Libadwaita, or GtkSourceView headers during compile</dt>

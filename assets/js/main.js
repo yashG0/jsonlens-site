@@ -101,33 +101,78 @@
     });
   });
 
-  // Highlight active section link in primary navigation.
+  // Accurate scroll-spy + instant click feedback for primary navigation.
   const navLinks = Array.from(
     document.querySelectorAll('.site-nav a[href^="#"]')
   );
-  if (navLinks.length && "IntersectionObserver" in window) {
+  if (navLinks.length) {
     const sections = navLinks
-      .map((a) => document.querySelector(a.getAttribute("href")))
-      .filter(Boolean);
+      .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+      .filter((item) => item.el);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (!visible.length) return;
-        const id = `#${visible[0].target.id}`;
-        navLinks.forEach((a) => {
-          if (a.getAttribute("href") === id) {
-            a.setAttribute("aria-current", "true");
-          } else {
-            a.removeAttribute("aria-current");
-          }
+    let activeId = "";
+    let lockUntil = 0;
+
+    function setActive(id) {
+      if (id === activeId) return;
+      activeId = id;
+      navLinks.forEach((a) => {
+        if (a.getAttribute("href") === id) {
+          a.setAttribute("aria-current", "true");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function updateFromScroll() {
+      if (Date.now() < lockUntil) return;
+      const offset = 110;
+      let current = sections[0] ? `#${sections[0].el.id}` : "";
+      for (const item of sections) {
+        if (item.el.getBoundingClientRect().top <= offset) {
+          current = `#${item.el.id}`;
+        }
+      }
+      if (window.scrollY < 160) {
+        current = "";
+      }
+      setActive(current);
+    }
+
+    navLinks.forEach((a) => {
+      a.addEventListener("click", () => {
+        const href = a.getAttribute("href") || "";
+        setActive(href);
+        lockUntil = Date.now() + 800;
+      });
+    });
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          updateFromScroll();
+          ticking = false;
         });
       },
-      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.4] }
+      { passive: true }
     );
-    sections.forEach((s) => observer.observe(s));
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash && navLinks.some((a) => a.getAttribute("href") === location.hash)) {
+        setActive(location.hash);
+      }
+    });
+
+    if (location.hash && navLinks.some((a) => a.getAttribute("href") === location.hash)) {
+      setActive(location.hash);
+    } else {
+      updateFromScroll();
+    }
   }
 
   // Close mobile menu after navigating via an anchor link, clicking outside, or pressing Escape.
