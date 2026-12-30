@@ -2,7 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
-  const switcher = document.getElementById("theme-switch");
+  const switchers = Array.from(document.querySelectorAll("[data-theme-switch]"));
   const status = document.getElementById("live-status");
 
   function announce(message) {
@@ -20,18 +20,18 @@
       root.removeAttribute("data-theme");
       mode = "system";
     }
-    if (switcher) {
-      switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+    switchers.forEach((sw) => {
+      sw.querySelectorAll(".theme-btn").forEach((btn) => {
         btn.setAttribute(
           "aria-pressed",
           String(btn.getAttribute("data-theme-value") === mode)
         );
       });
-    }
+    });
     return mode;
   }
 
-  // Restore saved preference before revealing the JS-only switch.
+  // Restore saved preference before revealing the JS-only theme switchers.
   let initialMode = "system";
   try {
     const saved = localStorage.getItem("jsonlens-theme");
@@ -43,9 +43,9 @@
   }
   applyTheme(initialMode);
 
-  if (switcher) {
-    switcher.hidden = false;
-    switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+  switchers.forEach((sw) => {
+    sw.hidden = false;
+    sw.querySelectorAll(".theme-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.getAttribute("data-theme-value") || "system";
         const applied = applyTheme(next);
@@ -61,7 +61,7 @@
         announce(`Theme set to ${applied}.`);
       });
     });
-  }
+  });
 
   // Enable copy buttons progressively.
   document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
