@@ -688,19 +688,19 @@ kbd {
   color: var(--muted);
 }
 
-/* 4-step screenshot product walkthrough */
+/* 4-step screenshot product walkthrough + silent video */
 .walkthrough-video {
-  margin-bottom: 2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background-color: #141418;
+  margin: 0 0 2rem;
 }
 
 .demo-video {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: #141418;
 }
 
 .tour-grid {
