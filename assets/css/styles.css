@@ -643,11 +643,11 @@ kbd {
   color: var(--muted);
 }
 
-.shot-dark {
+:root .shot-dark {
   display: none;
 }
 
-.shot-light {
+:root .shot-light {
   display: block;
 }
 
